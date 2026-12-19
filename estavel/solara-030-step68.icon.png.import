@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3c0s24x2sjqx"
-path="res://.godot/imported/solara-030-step65.png-ca07fb3a1b6dbea4ec1d013ed67eedb0.ctex"
+uid="uid://dpk6awsx5cygl"
+path="res://.godot/imported/solara-030-step68.icon.png-540f3ad8046e164c5aa87afc5a6322df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://build/web/solara-030-step65.png"
-dest_files=["res://.godot/imported/solara-030-step65.png-ca07fb3a1b6dbea4ec1d013ed67eedb0.ctex"]
+source_file="res://build/web/solara-030-step68.icon.png"
+dest_files=["res://.godot/imported/solara-030-step68.icon.png-540f3ad8046e164c5aa87afc5a6322df.ctex"]
 
 [params]
 
