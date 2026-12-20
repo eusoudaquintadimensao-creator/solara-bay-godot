@@ -41,11 +41,19 @@ body{color:#fff;background:#0e1114;overflow:hidden;touch-action:none;font-family
 #ttprof{width:min(100%,780px)}.ttp{width:100%;height:min(560px,70vh);border:0;border-radius:14px;background:#fff}
 #ttpaste{display:flex;gap:8px;width:min(100%,520px)}#ttin{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid #4a3a80;background:#0f0b1e;color:#fff;font-size:15px}#ttgo{padding:10px 16px;border-radius:10px;border:0;background:#5fd6cc;color:#062;font-weight:700}
 #ttnote{font-size:12px;color:#9aa0b8;max-width:520px;text-align:center;margin:0 0 20px}
+#tv{display:none;position:fixed;inset:0;z-index:32;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:radial-gradient(circle at 50% 25%,rgba(36,14,68,.95),rgba(6,6,16,.97));backdrop-filter:blur(8px);touch-action:auto}
+#tvbox{width:min(96vw,960px);max-height:92vh;display:flex;flex-direction:column;background:#0a0816;border:2px solid #5fd6cc;border-radius:20px;overflow:hidden;box-shadow:0 0 36px rgba(95,214,204,.35),0 0 60px rgba(255,79,184,.2)}
+#tvhead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(255,79,184,.22),rgba(41,240,255,.16));border-bottom:1px solid rgba(95,214,204,.35)}
+#tvhead b{flex:1;font:700 clamp(14px,3.2vw,18px)/1.25 system-ui,sans-serif;color:#fff;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tvclose{padding:10px 16px;border-radius:999px;border:0;cursor:pointer;font:800 15px system-ui,sans-serif;color:#1a1205;background:linear-gradient(180deg,#ffd23f,#e0a400);box-shadow:0 4px 16px rgba(255,210,63,.35);white-space:nowrap}
+#tvstage{padding:10px;background:#000;display:flex;align-items:center;justify-content:center}
+#tvvid{width:100%;max-height:70vh;border-radius:10px;background:#000;display:block}
+#tvfoot{padding:8px 14px;font:500 12px/1.4 system-ui,sans-serif;color:#b8c0da;text-align:center;background:rgba(16,12,32,.9);border-top:1px solid rgba(255,255,255,.08)}
 #upd{display:none;position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));z-index:25;max-width:min(94vw,520px);background:rgba(14,10,30,.94);border:1px solid #5fd6cc;border-radius:16px;padding:10px 12px;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 #upd button{padding:10px 14px;border-radius:999px;border:0;font:700 15px system-ui,sans-serif}#updgo{background:linear-gradient(180deg,#ffd23f,#e0a400);color:#1a1205}#updlater{background:#2a2350;color:#fff}
 </style>
-<link id="-gd-engine-icon" rel="icon" type="image/png" href="solara-030-step73.icon.png" />
-<link rel="apple-touch-icon" href="solara-030-step73.apple-touch-icon.png"/>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="solara-030-step75.icon.png" />
+<link rel="apple-touch-icon" href="solara-030-step75.apple-touch-icon.png"/>
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon_192.png">
@@ -64,6 +72,66 @@ body{color:#fff;background:#0e1114;overflow:hidden;touch-action:none;font-family
   <button id="go" type="button">▶ Toque para jogar</button>
 </div>
 <div id="err" role="alert"></div>
+<div id="tv" aria-hidden="true" role="dialog" aria-label="TV do Jogo">
+  <div id="tvbox">
+    <div id="tvhead"><b>📺 TV DO JOGO · Sigma cinza — 1% na Madrugada (4:27)</b><button id="tvclose" type="button">✕ Fechar TV (ESC)</button></div>
+    <div id="tvstage"><video id="tvvid" controls autoplay playsinline preload="metadata"></video></div>
+    <div id="tvfoot">Sigma cinza · Videoclipe Oficial (720p) · Áudio do jogo pausado automaticamente</div>
+  </div>
+</div>
+<script>
+// ---------- TV do Jogo — Passo 74: "1% na Madrugada" (Sigma cinza, 4:27) ----------
+(function () {
+  const tv = document.getElementById('tv'), vid = document.getElementById('tvvid'), closeBtn = document.getElementById('tvclose');
+  window.__solaraTVOpen = false;
+  function resolveSrc(override) {
+    if (override) return override;
+    if (/github\.io$/i.test(location.hostname)) {
+      return new URL('/solara-bay-godot/media/1-por-cento-na-madrugada.mp4', location.origin).href;
+    }
+    if (/\/estavel\/?/i.test(location.pathname)) {
+      return new URL('../media/1-por-cento-na-madrugada.mp4', location.href).href;
+    }
+    return new URL('./media/1-por-cento-na-madrugada.mp4', location.href).href;
+  }
+  window.solaraTV = {
+    open: function (srcOverride) {
+      if (window.__solaraTVOpen) return 'já aberto';
+      window.__solaraTVOpen = true;
+      if (document.pointerLockElement && document.exitPointerLock) {
+        try { document.exitPointerLock(); } catch (_) {}
+      }
+      const url = resolveSrc(srcOverride);
+      vid.src = url;
+      tv.style.display = 'flex';
+      tv.setAttribute('aria-hidden', 'false');
+      try { vid.currentTime = 0; } catch (_) {}
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+      return 'ok';
+    },
+    close: function () {
+      if (!window.__solaraTVOpen && tv.style.display === 'none') return;
+      try { vid.pause(); } catch (_) {}
+      vid.removeAttribute('src');
+      try { vid.load(); } catch (_) {}
+      tv.style.display = 'none';
+      tv.setAttribute('aria-hidden', 'true');
+      window.__solaraTVOpen = false;
+      const c = document.getElementById('canvas');
+      if (c) c.focus();
+    },
+  };
+  closeBtn.addEventListener('click', () => window.solaraTV.close());
+  tv.addEventListener('click', (e) => { if (e.target === tv) window.solaraTV.close(); });
+  window.addEventListener('keydown', (e) => {
+    if (window.__solaraTVOpen && e.key === 'Escape') {
+      e.preventDefault(); e.stopPropagation(); window.solaraTV.close();
+    }
+  }, true);
+  for (const ev of ['keydown', 'keyup']) tv.addEventListener(ev, (e) => e.stopPropagation());
+}());
+</script>
 <div id="tt" aria-hidden="true">
   <div id="tthead"><b>SIGMA · TikTok</b><span>@sigmadesenvolvedorapp</span><button id="ttback" type="button">◀ Voltar ao jogo</button></div>
   <div id="ttbody">
@@ -230,7 +298,7 @@ body{color:#fff;background:#0e1114;overflow:hidden;touch-action:none;font-family
     msg = String(msg || '').slice(0, 1200); if (IGNORE.test(msg) || seen.has(msg) || n > 12) return; seen.add(msg); n++;
     if (!box.firstChild) {
       box.innerHTML = '<b>⚠️ Algo deu errado — tire um print desta tela</b>\n<span id="errinfo"></span>\n';
-      const info = 'Aparelho: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '') + '\nNúcleos: ' + (navigator.hardwareConcurrency || '?') + ' · Memória: ' + (navigator.deviceMemory || '?') + ' GB · Versão: 0.3.0-step73';
+      const info = 'Aparelho: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '') + '\nNúcleos: ' + (navigator.hardwareConcurrency || '?') + ' · Memória: ' + (navigator.deviceMemory || '?') + ' GB · Versão: $SOLARA_VERSION';
       box.querySelector('#errinfo').textContent = info;
       const r = document.createElement('a'); r.href = location.pathname + '?q=leve&r=' + Date.now(); r.textContent = '↻ Recarregar no modo leve';
       const x = document.createElement('button'); x.textContent = 'Fechar'; x.onclick = () => { box.style.display = 'none'; };
@@ -256,7 +324,7 @@ if (window.__solaraResume) console.log('[Solara] retomar: a aba foi fechada em s
 // Se o navegador guardou um index.html velho (de outra versão) ou algum arquivo da versão sumiu (404),
 // recarrega UMA vez com ?v=<agora> para pular o cache. ATUAL.txt (sem cache) diz qual versão está no ar.
 (function () {
-  const MY = 'solara-030-step73', KEY = 'solara_fresh_reload';
+  const MY = '$SOLARA_SLUG', KEY = 'solara_fresh_reload';
   window.solaraReloadFresh = function (why) {
     if (window.__solaraReady || sessionStorage.getItem(KEY)) return false;
     sessionStorage.setItem(KEY, why); console.log('[Solara] recarregando sem cache: ' + why);
@@ -306,9 +374,9 @@ if (window.__solaraResume) console.log('[Solara] retomar: a aba foi fechada em s
   };
 })();
 </script>
-<script src="solara-030-step73.js" onerror="solaraReloadFresh('motor 404') || solaraShowError('Download', 'Não consegui baixar o motor do jogo. Recarregue a página.', true)"></script>
+<script src="solara-030-step75.js" onerror="solaraReloadFresh('motor 404') || solaraShowError('Download', 'Não consegui baixar o motor do jogo. Recarregue a página.', true)"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"solara-030-step73","experimentalVK":false,"fileSizes":{"solara-030-step73.pck":31664128,"solara-030-step73.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"solara-030-step75","experimentalVK":false,"fileSizes":{"solara-030-step75.pck":31699464,"solara-030-step75.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 (function () {
   const ld = document.getElementById('ld'), bar = document.querySelector('#bar i'), pct = document.getElementById('pct'),
@@ -400,7 +468,7 @@ const GODOT_THREADS_ENABLED = false;
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).then(
       (r) => console.log('[Solara] PWA: service worker ativo em ' + r.scope), (e) => console.log('[Solara] PWA: sem service worker (' + e + ')')));
   }
-  const MY = 'solara-030-step73', box = document.getElementById('upd'), txt = document.getElementById('updtxt');
+  const MY = '$SOLARA_SLUG', box = document.getElementById('upd'), txt = document.getElementById('updtxt');
   let later = 0, newer = '';
   function goNow() {
     txt.textContent = 'Salvando e atualizando…';
@@ -437,7 +505,7 @@ const GODOT_THREADS_ENABLED = false;
 <script>
 // passo 66: "Versões do jogo" / voltar à versão anterior (os arquivos das 2 versões anteriores ficam no ar)
 (function () {
-  const MY = 'solara-030-step73';
+  const MY = '$SOLARA_SLUG';
   const inStable = /\/estavel\/?$/.test(location.pathname.replace(/index\.html$/, '')) || location.pathname.indexOf('/estavel/') >= 0;
   const info = { current: MY, previous: '', in_stable: inStable, kept: [] };
   window.__solaraVersionInfo = info;
