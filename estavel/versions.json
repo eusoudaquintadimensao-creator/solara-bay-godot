@@ -1,10 +1,10 @@
 {
- "current": "solara-030-step75",
- "version": "0.3.0-step75",
- "tag": "v0.3.0-step75",
- "previous": "solara-030-step74",
+ "current": "solara-030-step76",
+ "version": "0.3.0-step76",
+ "tag": "v0.3.0-step76",
+ "previous": "solara-030-step75",
  "kept": [
-  "solara-030-step74",
-  "solara-030-step75"
+  "solara-030-step75",
+  "solara-030-step76"
  ]
 }
