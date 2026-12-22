@@ -3,12 +3,12 @@
 // · páginas .html / navegação: rede primeiro (versão nova chega logo), cache se estiver sem internet.
 // · arquivos versionados (solara-030-stepN.*, loading_bg_vN.*): cache primeiro (nunca mudam), e baixa uma vez só.
 // · guarda só as 2 versões mais novas para não encher o celular.
-const CACHE = 'solara-bay-v1';
+const CACHE = 'solara-bay-v2';
 const VERSIONED = /\/(solara-\d+-[\w-]+)\.[\w.]+$|\/loading_bg_v\d+\.\w+$|\/icon_\d+\.png$/;
 const NEVER = /\/(ATUAL\.txt|version\.json)$/;
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
-self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 
 async function trim(cache, keepSlug) {
   const keys = await cache.keys(); const slugs = [];
