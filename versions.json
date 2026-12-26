@@ -1,12 +1,12 @@
 {
- "current": "solara-030-step83",
- "version": "0.3.0-step83",
- "tag": "v0.3.0-step83",
- "previous": "solara-030-step82",
+ "current": "solara-030-step84",
+ "version": "0.3.0-step84",
+ "tag": "v0.3.0-step84",
+ "previous": "solara-030-step83",
  "stable_path": "estavel/",
  "kept": [
-  "solara-030-step81",
   "solara-030-step82",
-  "solara-030-step83"
+  "solara-030-step83",
+  "solara-030-step84"
  ]
 }
