@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0e1114">
 <title>Solara Bay - Prototipo Godot</title>
 <link rel="preload" as="image" href="loading_bg_v1.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="fetch" href="solara-030-step82.wasm" crossorigin fetchpriority="high">
-<link rel="preload" as="fetch" href="solara-030-step82.pck" crossorigin fetchpriority="high">
+<link rel="preload" as="fetch" href="solara-030-step85.wasm" crossorigin fetchpriority="high">
+<link rel="preload" as="fetch" href="solara-030-step85.pck" crossorigin fetchpriority="high">
 <style>
 html,body,#canvas{margin:0;padding:0;border:0}
 body{color:#fff;background:#0e1114;overflow:hidden;touch-action:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -62,8 +62,8 @@ body{color:#fff;background:#0e1114;overflow:hidden;touch-action:none;font-family
 #upd{display:none;position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));z-index:25;max-width:min(94vw,520px);background:rgba(14,10,30,.94);border:1px solid #5fd6cc;border-radius:16px;padding:10px 12px;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 #upd button{padding:10px 14px;border-radius:999px;border:0;font:700 15px system-ui,sans-serif}#updgo{background:linear-gradient(180deg,#ffd23f,#e0a400);color:#1a1205}#updlater{background:#2a2350;color:#fff}
 </style>
-<link id="-gd-engine-icon" rel="icon" type="image/png" href="solara-030-step82.icon.png" />
-<link rel="apple-touch-icon" href="solara-030-step82.apple-touch-icon.png"/>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="solara-030-step85.icon.png" />
+<link rel="apple-touch-icon" href="solara-030-step85.apple-touch-icon.png"/>
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon_192.png">
@@ -339,7 +339,7 @@ body{color:#fff;background:#0e1114;overflow:hidden;touch-action:none;font-family
     msg = String(msg || '').slice(0, 1200); if (IGNORE.test(msg) || seen.has(msg) || n > 12) return; seen.add(msg); n++;
     if (!box.firstChild) {
       box.innerHTML = '<b>⚠️ Algo deu errado — tire um print desta tela</b>\n<span id="errinfo"></span>\n';
-      const info = 'Aparelho: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '') + '\nNúcleos: ' + (navigator.hardwareConcurrency || '?') + ' · Memória: ' + (navigator.deviceMemory || '?') + ' GB · Versão: 0.3.0-step82';
+      const info = 'Aparelho: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '') + '\nNúcleos: ' + (navigator.hardwareConcurrency || '?') + ' · Memória: ' + (navigator.deviceMemory || '?') + ' GB · Versão: 0.3.0-step85';
       box.querySelector('#errinfo').textContent = info;
       const r = document.createElement('a'); r.href = location.pathname + '?q=leve&r=' + Date.now(); r.textContent = '↻ Recarregar no modo leve';
       const x = document.createElement('button'); x.textContent = 'Fechar'; x.onclick = () => { box.style.display = 'none'; };
@@ -365,7 +365,7 @@ if (window.__solaraResume) console.log('[Solara] retomar: a aba foi fechada em s
 // Se o navegador guardou um index.html velho (de outra versão) ou algum arquivo da versão sumiu (404),
 // recarrega UMA vez com ?v=<agora> para pular o cache. ATUAL.txt (sem cache) diz qual versão está no ar.
 (function () {
-  const MY = 'solara-030-step82', KEY = 'solara_fresh_reload';
+  const MY = 'solara-030-step85', KEY = 'solara_fresh_reload';
   window.solaraReloadFresh = function (why) {
     if (window.__solaraReady || sessionStorage.getItem(KEY)) return false;
     sessionStorage.setItem(KEY, why); console.log('[Solara] recarregando sem cache: ' + why);
@@ -415,9 +415,9 @@ if (window.__solaraResume) console.log('[Solara] retomar: a aba foi fechada em s
   };
 })();
 </script>
-<script src="solara-030-step82.js" onerror="solaraReloadFresh('motor 404') || solaraShowError('Download', 'Não consegui baixar o motor do jogo. Recarregue a página.', true)"></script>
+<script src="solara-030-step85.js" onerror="solaraReloadFresh('motor 404') || solaraShowError('Download', 'Não consegui baixar o motor do jogo. Recarregue a página.', true)"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"solara-030-step82","experimentalVK":false,"fileSizes":{"solara-030-step82.pck":13944972,"solara-030-step82.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"solara-030-step85","experimentalVK":false,"fileSizes":{"solara-030-step85.pck":14070028,"solara-030-step85.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 (function () {
   const ld = document.getElementById('ld'), bar = document.querySelector('#bar i'), pct = document.getElementById('pct'),
@@ -509,7 +509,7 @@ const GODOT_THREADS_ENABLED = false;
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).then(
       (r) => console.log('[Solara] PWA: service worker ativo em ' + r.scope), (e) => console.log('[Solara] PWA: sem service worker (' + e + ')')));
   }
-  const MY = 'solara-030-step82', box = document.getElementById('upd'), txt = document.getElementById('updtxt');
+  const MY = 'solara-030-step85', box = document.getElementById('upd'), txt = document.getElementById('updtxt');
   let later = 0, newer = '';
   function goNow() {
     txt.textContent = 'Salvando e atualizando…';
@@ -546,7 +546,7 @@ const GODOT_THREADS_ENABLED = false;
 <script>
 // passo 66: "Versões do jogo" / voltar à versão anterior (os arquivos das 2 versões anteriores ficam no ar)
 (function () {
-  const MY = 'solara-030-step82';
+  const MY = 'solara-030-step85';
   const inStable = /\/estavel\/?$/.test(location.pathname.replace(/index\.html$/, '')) || location.pathname.indexOf('/estavel/') >= 0;
   const info = { current: MY, previous: '', in_stable: inStable, kept: [] };
   window.__solaraVersionInfo = info;
