@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq2mdefsiryuy"
-path="res://.godot/imported/solara-030-step80.apple-touch-icon.png-84c9d159661b4d8acd956a1ca76e7ae4.ctex"
+uid="uid://vh23rfmonnhj"
+path="res://.godot/imported/solara-030-step83.png-701415b0c842ff3a6443acdb1ed0bf7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://build/web/solara-030-step80.apple-touch-icon.png"
-dest_files=["res://.godot/imported/solara-030-step80.apple-touch-icon.png-84c9d159661b4d8acd956a1ca76e7ae4.ctex"]
+source_file="res://build/web/solara-030-step83.png"
+dest_files=["res://.godot/imported/solara-030-step83.png-701415b0c842ff3a6443acdb1ed0bf7e.ctex"]
 
 [params]
 

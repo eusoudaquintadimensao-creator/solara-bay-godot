@@ -1,13 +1,13 @@
 {
- "slug": "solara-030-step82",
- "version": "0.3.0-step82",
+ "slug": "solara-030-step83",
+ "version": "0.3.0-step83",
  "engine": "4.7.2",
  "project_hash": "de1fb17c260a1550",
  "min_apk": 4,
- "pck_url": "https://eusoudaquintadimensao-creator.github.io/solara-bay-godot/apk/content-solara-030-step82.pck",
- "pck_size": 13944972,
- "sha256": "a44c1d8f520f18e117939a873b380a834fc635aaf0a84a6cb0a0609b9b693231",
+ "pck_url": "https://eusoudaquintadimensao-creator.github.io/solara-bay-godot/apk/content-solara-030-step83.pck",
+ "pck_size": 13977768,
+ "sha256": "0231b315c4e3bd01bd5a0ca02c8e10c3291c06b08d3782f8179cb1b133ac7903",
  "apk_url": "https://eusoudaquintadimensao-creator.github.io/solara-bay-godot/apk/solara-bay.apk",
  "apk_slug": "solara-030-step80",
- "published": "2026-12-23 21:20"
+ "published": "2026-12-25 22:20"
 }
